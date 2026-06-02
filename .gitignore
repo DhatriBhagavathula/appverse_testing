@@ -26,3 +26,6 @@ allure-report/
 
 # TypeScript
 *.tsbuildinfo
+
+# WebdriverIO traces
+wdio-trace*.json
