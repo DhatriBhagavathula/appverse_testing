@@ -11,7 +11,6 @@ class DashboardPage {
 
         await this.appverseSeeMore.click()
 
-        // wait for new tab
         await browser.waitUntil(
             async () => (await browser.getWindowHandles()).length > oldWindows.length,
             { timeout: 10000 }

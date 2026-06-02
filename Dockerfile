@@ -1,16 +1,21 @@
-FROM node:18
+FROM node:20
 
-# Set working directory
+# Install Chrome
+RUN apt-get update && \
+    apt-get install -y wget gnupg unzip curl && \
+    mkdir -p /etc/apt/keyrings && \
+    curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/keyrings/google.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/google.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list && \
+    apt-get update && \
+    apt-get install -y google-chrome-stable && \
+    apt-get clean
+
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
 
-# Install dependencies
 RUN npm install
 
-# Copy project files
 COPY . .
 
-# Default command
 CMD ["npx", "wdio", "run", "wdio.conf.ts"]

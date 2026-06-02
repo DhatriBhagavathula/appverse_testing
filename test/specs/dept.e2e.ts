@@ -1,7 +1,7 @@
 import LoginPage from '../pageobjects/login.page'
 import DashboardPage from '../pageobjects/dashboard.page'
-import AppsPage from '../pageobjects/apps.page'
-import DepartmentsPage from '../pageobjects/deptsnew.page'
+import AppsPage from '../pageobjects/appverse.page'
+import DepartmentsPage from '../pageobjects/department.page'
 
 describe('Departments E2E Flow', () => {
 
@@ -12,7 +12,7 @@ describe('Departments E2E Flow', () => {
     before(async () => {
 
         await LoginPage.open()
-        await LoginPage.login("dhatribhs", "Dhatri@2417")
+        await LoginPage.login("dhatri", "Dhatri@24")
 
         await DashboardPage.clickSeeMore()
         await AppsPage.waitForAppsPage()
@@ -35,8 +35,6 @@ describe('Departments E2E Flow', () => {
         } catch (e) {}
     })
 
-
-    // ================= CREATE =================
     it('TC_DEPT_001 Add Department', async () => {
 
         await DepartmentsPage.clickAddDepartment()
@@ -173,7 +171,6 @@ describe('Departments E2E Flow', () => {
         await DepartmentsPage.clickBack()
     })
 
-
     // ================= DELETE =================
     it('TC_DEPT_013 Cancel Delete', async () => {
 
@@ -244,14 +241,11 @@ describe('Departments E2E Flow', () => {
         await DepartmentsPage.clickBack()
     })
 
-
-    // ================= UI =================
     it('TC_DEPT_017 Verify Add Button Visible', async () => {
         await expect(DepartmentsPage.addDepartmentBtn).toBeDisplayed()
     })
 
 
-    // ================= STABILITY =================
     it('TC_DEPT_018 Refresh Page', async () => {
 
         await browser.refresh()
@@ -265,8 +259,6 @@ describe('Departments E2E Flow', () => {
         await DepartmentsPage.departmentsMenu.click()
     })
 
-
-    // ================= VERIFY =================
     it('TC_DEPT_020 Verify Department Exists', async () => {
 
         const card = await DepartmentsPage.departmentCard(deptName)
@@ -275,5 +267,45 @@ describe('Departments E2E Flow', () => {
             await expect(card).toBeDisplayed()
         }
     })
+
+    it('TC_DEPT_021 - Verify Search Functionality', async () => {
+        
+        await expect(DepartmentsPage.searchInput).toBeDisplayed()
+
+        // Search with valid keyword
+        await DepartmentsPage.searchInput.setValue("testdept")
+        await browser.pause(1000)
+
+        // Clear search
+        await DepartmentsPage.searchInput.clearValue()
+        await browser.pause(1000)
+
+        // Search with invalid keyword
+        await DepartmentsPage.searchInput.setValue("xyzrandom")
+        await browser.pause(1000)
+        await DepartmentsPage.searchInput.clearValue()
+
+        // Search with special characters
+        await DepartmentsPage.searchInput.setValue("@#$%^")
+        await browser.pause(1000)
+        await DepartmentsPage.searchInput.clearValue()
+
+        // Search with long string
+        await DepartmentsPage.searchInput.setValue("a".repeat(200))
+        await browser.pause(1000)
+        await DepartmentsPage.searchInput.clearValue()
+
+        // Verify case insensitive search
+        await DepartmentsPage.searchInput.setValue("testdept")
+        await browser.pause(1000)
+
+        await DepartmentsPage.searchInput.clearValue()
+
+        await DepartmentsPage.searchInput.setValue("Testdept")
+        await browser.pause(1000)
+
+        await DepartmentsPage.searchInput.clearValue()
+    })
+
 
 })

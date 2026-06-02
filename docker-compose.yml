@@ -1,20 +1,9 @@
-version: '3.8'
-
 services:
-  selenium:
-    image: selenium/standalone-chrome
-    container_name: selenium-chrome
-    ports:
-      - "4444:4444"
-    shm_size: 2gb
-
-  tests:
+  wdio:
     build: .
-    container_name: webdriverio-tests
-    depends_on:
-      - selenium
-    environment:
-      - SELENIUM_HOST=selenium
+    container_name: wdio-tests
+    shm_size: "2gb"
     volumes:
       - .:/app
-    command: npx wdio run wdio.conf.ts
+    working_dir: /app
+    command: ./node_modules/.bin/wdio run ./wdio.conf.ts

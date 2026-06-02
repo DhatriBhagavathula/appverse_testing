@@ -13,8 +13,8 @@ describe('FORM — E2E COVERAGE', () => {
         await LoginPage.open()
 
         await LoginPage.login(
-            "dhatribhs",
-            "Dhatri@2417"
+            "dhatri",
+            "Dhatri@24"
         )
 
         await DashboardPage.clickSeeMore()
@@ -23,32 +23,38 @@ describe('FORM — E2E COVERAGE', () => {
 
         await CreateCardPage.createCard(
             cardName,
-            "Automation Card",
-            "./test/data/app.png",
-            "./test/data/bg.jpg"
+            "Automation Card"
         )
 
         await FolderPage.waitForCardInGrid(cardName)
         await FolderPage.openCard(cardName)
     })
 
-    it('TC01 - Cancel XLS Form Creation', async () => {
+    it('TC-FORM-001 - Cancel XLS Form Creation', async () => {
 
         const name = "AutoXLS_" + Date.now()
 
         await FormPage.cancelXlsForm(name)
     })
 
-    it('TC02 - Create Builder Form', async () => {
+
+    it('TC-FORM-002 - Create Builder Form', async () => {
 
         const name = "AutoBuilder_" + Date.now()
 
         await FormPage.createBuilderForm(name)
 
         await expect(FormPage.formCard(name)).toBeDisplayed()
+
+        await browser.refresh()
+
+        await browser.pause(2000)
+
+        await expect(FormPage.formCard(name)).toBeDisplayed()
     })
 
-    it('TC03 - Create XLS Form with upload', async () => {
+
+    it('TC-FORM-003 - Create XLS Form with upload', async () => {
 
         const name = "AutoXLSUpload_" + Date.now()
 
@@ -60,7 +66,8 @@ describe('FORM — E2E COVERAGE', () => {
         await expect(FormPage.formCard(name)).toBeDisplayed()
     })
 
-    it('TC04 - Empty title validation', async () => {
+
+    it('TC-FORM-004 - Empty title validation', async () => {
 
         await FormPage.openCreateFormPopup()
 
@@ -73,7 +80,8 @@ describe('FORM — E2E COVERAGE', () => {
         await FormPage.createFormBtn.waitForDisplayed({ timeout: 60000 })
     })
 
-    it('TC05 - Navigation: User Allocation ↔ My Space', async () => {
+
+    it('TC-FORM-005 - Navigation: User Allocation ↔ My Space', async () => {
         
         await FormPage.goToUserAllocation()
 
@@ -84,7 +92,8 @@ describe('FORM — E2E COVERAGE', () => {
         await expect(FormPage.mySpaceTab).toBeDisplayed()
     })
 
-    it('TC06 - E2E: Create XLS Form → Open Allocation → Back', async () => {
+
+    it('TC-FORM-006 - E2E: Create XLS Form → Open Allocation → Back', async () => {
         
         const name = "AutoXLS_E2E_" + Date.now()
         await FormPage.createXlsForm(
@@ -100,4 +109,26 @@ describe('FORM — E2E COVERAGE', () => {
         await expect(FormPage.formCard(name)).toBeDisplayed()
 
     })
+    
+
+    it('TC-FORM-007 - Verify Special Characters in Form Title', async () => {
+        
+        const name = "@#$%"
+
+        await FormPage.openCreateFormPopup()
+
+        await FormPage.titleInput.setValue(name)
+
+        const validationMsg = await $('//*[contains(text(),"Special characters not allowed")]')
+
+        await validationMsg.waitForDisplayed()
+
+        await expect(validationMsg).toBeDisplayed()
+
+        console.log('Special character validation verified')
+
+        await FormPage.cancelBtn.click()
+
+    })
+
 })

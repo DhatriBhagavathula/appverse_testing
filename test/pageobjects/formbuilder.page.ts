@@ -1,5 +1,5 @@
 class FormPage {
-
+    
     // ===== CREATE FORM =====
 
     get createFormBtn() { return $('(//div[normalize-space()="Create Form"])[last()]') }
@@ -189,16 +189,31 @@ class FormPage {
 
     // ===== GEN AI FEATURE =====
 
-    get genAIIcon() {return $('//i[contains(@class,"vz-icon-ai")]')}
+    get genAIIcon() {return $('//img[@alt="Zena AI"]')}
     get genAIModal() {return $('//div[contains(@class,"p-sidebar") or contains(@class,"p-dialog")]')}
     get genAITextarea() {return $('//textarea')}
     get generateBtn() {return $('//button[normalize-space()="Generate"]')}
+    get zenaPromptInput() {return $('div.chat-input')}
+    get zenaSendBtn() {return $('button.send-button')}
+    get applyChangesBtn() {return $('//button[contains(.,"Apply changes")]')}
+    get clearChatHistory() {return $('//*[contains(text(),"Clear Chat History")]')}
 
     // ===== DELETE FORM =====
 
     get deleteIcon() {return $('//i[contains(@class,"vz-icon-trash")]')}
     get deleteConfirmModal() {return $('//div[contains(@class,"p-dialog")]')}
     get yesRemoveBtn() {return $('//button[contains(@class,"p-confirm-dialog-accept")]')}
+
+    // ===== IMPORT FORM =====
+    get importIcon() {return $('//i[contains(@class,"vz-icon-upload")]')}
+    get uploadInput() {return $('//input[@type="file"]')}
+    get updateBtn() {return $('//button[contains(@class,"done")]')}
+
+     // ===== BUTTONS =====
+    get undeployOption() {return $('//span[normalize-space()="Undeploy"]')}
+    get inactiveStatus() {return $('//div[contains(@class,"status") and contains(text(),"Inactive")]')}
+    get saveAsDraftBtn() {return $('//button[contains(@class,"p-splitbutton-defaultbutton")]')}
+    get draftStatus() {return $('//div[contains(@class,"status") and contains(text(),"Draft")]')}
 
 
     // =========================================================
@@ -207,13 +222,10 @@ class FormPage {
 
     async validateAndReady() {
 
-        // wait sidebar close
         await browser.waitUntil(
             async () => !(await this.sidebarContainer.isDisplayed().catch(() => false)),
             { timeout: 20000 }
         )
-
-        // open validate menu
         await this.splitArrowBtn.waitForClickable({ timeout: 60000 })
         await this.splitArrowBtn.click()
 
@@ -221,7 +233,6 @@ class FormPage {
         await validate.waitForClickable({ timeout: 60000 })
         await validate.click()
 
-        // wait READY
         await browser.waitUntil(
             async () => await this.readyStatus.isDisplayed(),
             { timeout: 60000 }
@@ -364,8 +375,7 @@ class FormPage {
         await lastNameInput.waitForDisplayed({ timeout: 60000 })
         await lastNameInput.setValue(item)
 
-        await lastLabelInput.setValue(item)
-    }
+        await lastLabelInput.setValue(item)}
 
         const confirm = await $('//button[normalize-space()="Confirm"]')
         await confirm.click()
@@ -498,7 +508,6 @@ class FormPage {
 
         await this.fieldLabelInput.setValue('Preferred Time')
 
-        // scroll sidebar
         await browser.execute(() => {
             const panel = document.querySelector('.p-sidebar-content')
             if (panel) panel.scrollTop = panel.scrollHeight})
@@ -556,55 +565,132 @@ class FormPage {
     // =========================================================
 
     async addRepeatGroupFlow() {
+        
+        await this.integerIcon.waitForClickable({ timeout: 60000 })
+        await this.integerIcon.click()
 
-       // ===== STEP 1 — CREATE INTEGER FIELD =====
-       await this.integerIcon.waitForClickable({ timeout: 60000 })
-       await this.integerIcon.click()
+        await this.fieldNameInput.waitForDisplayed({ timeout: 60000 })
 
-       await this.fieldNameInput.waitForDisplayed({ timeout: 60000 })
-       const intName = 'count_' + Date.now()
+        const intName = 'count_' + Date.now()
 
-       await this.fieldNameInput.setValue(intName)
-       await this.fieldLabelInput.setValue('Subject Count')
+        await this.fieldNameInput.setValue(intName)
+        await this.fieldLabelInput.setValue('Subject Count')
 
-       await this.doneBtn.click()
+        await this.doneBtn.click()
 
-       await browser.waitUntil(
-        async () => !(await this.sidebarMask.isDisplayed()),
-        { timeout: 30000 })
+        await browser.waitUntil(
+            async () => !(await this.sidebarMask.isDisplayed().catch(() => false)),
+            { timeout: 30000 })
 
-       // ===== STEP 2 — CREATE REPEAT GROUP =====
-       await this.repeatGroupIcon.waitForClickable({ timeout: 60000 })
-       await this.repeatGroupIcon.click()
+        await this.repeatGroupIcon.waitForClickable({ timeout: 60000 })
+        await this.repeatGroupIcon.click()
 
-       await this.fieldNameInput.waitForDisplayed({ timeout: 60000 })
-       await this.fieldNameInput.setValue('repeat_' + Date.now())
-       await this.fieldLabelInput.setValue('Subject')
+        await this.fieldNameInput.waitForDisplayed({ timeout: 60000 })
 
-       // ===== VALIDATIONS =====
-       await this.validationAccordion.click()
+        await this.fieldNameInput.setValue('repeat_' + Date.now())
+        await this.fieldLabelInput.setValue('Subject')
 
-       await this.repeatCountInput.waitForDisplayed({ timeout: 60000 })
-       await this.repeatCountInput.setValue('${' + intName + '}')
+        await this.validationAccordion.click()
 
-       // ===== APPEARANCE =====
-       await this.appearanceAccordion.click()
+        await this.repeatCountInput.waitForDisplayed({ timeout: 60000 })
+        await this.repeatCountInput.setValue('${' + intName + '}')
 
-       await this.appearanceDropdown.click()
-       await this.tableOption.waitForDisplayed({ timeout: 60000 })
-       await this.tableOption.click()
+        await this.appearanceAccordion.click()
 
-       // ===== AUTO SHRINK =====
-       await this.autoShrinkToggle.click()
+        await this.appearanceDropdown.click()
+        await this.tableOption.waitForDisplayed({ timeout: 60000 })
+        await this.tableOption.click()
 
-       // ===== DONE =====
-       await this.doneBtn.click()
+        await this.autoShrinkToggle.click()
 
-       await browser.waitUntil(
-        async () => !(await this.sidebarMask.isDisplayed()),
-        { timeout: 30000 })
-    
-       await this.validateAndReady()
+        await this.doneBtn.click()
+
+        await browser.waitUntil(
+            async () => !(await this.sidebarMask.isDisplayed().catch(() => false)),
+            { timeout: 30000 })
+
+        const repeatNode = $('//li[@aria-label="Subject"]//div[contains(@class,"p-treenode-content")]')
+
+        await repeatNode.waitForDisplayed({ timeout: 60000 })
+
+        await browser.execute(
+            el => (el as HTMLElement).click(),
+            await repeatNode)
+
+        await browser.pause(1500)
+
+
+        await this.textIcon.waitForClickable({ timeout: 60000 })
+        await this.textIcon.click()
+
+        await this.fieldNameInput.waitForDisplayed({ timeout: 60000 })
+
+        await this.fieldNameInput.setValue('subject_name')
+        await this.fieldLabelInput.setValue('Subject Name')
+
+        await this.doneBtn.click()
+
+        await browser.waitUntil(
+            async () => !(await this.sidebarMask.isDisplayed().catch(() => false)),
+            { timeout: 30000 })
+
+        await this.validateAndReady()
+
+        const repeatGroupBlueDot = $('//li[@aria-label="Subject"]//div[contains(@class,"p-treenode-content")]')
+
+        await repeatGroupBlueDot.waitForDisplayed({ timeout: 10000 })
+
+        await browser.execute(
+            el => el.click(),
+            await repeatGroupBlueDot)
+
+        await browser.pause(1000)
+
+        await this.repeatGroupIcon.waitForClickable({ timeout: 60000 })
+        await this.repeatGroupIcon.click()
+
+        await this.fieldNameInput.waitForDisplayed({ timeout: 60000 })
+
+        await this.fieldNameInput.setValue('empty_repeat_' + Date.now())
+        await this.fieldLabelInput.setValue('Empty Repeat Group')
+
+        await this.doneBtn.click()
+
+        await browser.waitUntil(
+            async () => !(await this.sidebarMask.isDisplayed().catch(() => false)),
+            { timeout: 30000 })
+
+        await this.validateAndReady()
+
+        const validationTitle = $('//*[contains(text(),"Form Validation Failed")]')
+
+        await validationTitle.waitForDisplayed({ timeout: 10000 })
+
+        await expect(validationTitle).toHaveText('Form Validation Failed')
+
+        const okBtn = $('//button[contains(@class,"p-confirm-dialog-accept")]')
+
+        await okBtn.waitForDisplayed({ timeout: 10000 })
+
+        await browser.pause(1000)
+
+        await browser.execute(
+            el => el.click(),
+            await okBtn)
+
+        const deleteIcon = $('(//i[contains(@class,"pi-times")])[last()]')
+
+        await deleteIcon.waitForClickable({ timeout: 10000 })
+        await deleteIcon.click()
+
+        const yesRemoveBtn = $('//button[contains(@class,"p-confirm-dialog-accept")]')
+
+        await yesRemoveBtn.waitForClickable({ timeout: 10000 })
+        await yesRemoveBtn.click()
+
+        await browser.pause(1000)
+
+        await this.validateAndReady()
     }
 
     // =========================================================
@@ -700,7 +786,6 @@ class FormPage {
 
     async addCalculateAndNoteFields() {
 
-       // ===== CALCULATE FIELD =====
        await this.calculateIcon.waitForClickable({ timeout: 10000 })
        await this.calculateIcon.click()
 
@@ -731,16 +816,13 @@ class FormPage {
 
     async deployFormAndMakeActive() {
 
-       // open split dropdown
        await this.splitArrowBtn.waitForClickable({ timeout: 60000 })
        await this.splitArrowBtn.click()
 
-       // click DEPLOY
        const deploy = $('//span[normalize-space()="Deploy"]')
        await deploy.waitForClickable({ timeout: 60000 })
        await deploy.click()
 
-       // wait status ACTIVE
        const activeStatus = $('//div[contains(@class,"status") and contains(@class,"active")]')
 
        await browser.waitUntil(
@@ -753,15 +835,12 @@ class FormPage {
     
     async openDataRecordsPageAndFinishTest() {
 
-       // click DATA tab
        await this.dataTab.waitForDisplayed({ timeout: 60000 })
        await browser.execute(el => el.click(), await this.dataTab)
 
-       // wait Records table container
        const table = $('//div[contains(@class,"p-datatable")]')
        await table.waitForDisplayed({ timeout: 60000 })
 
-       // wait loader disappear 
        await browser.waitUntil(
         async () => {
             const loader = await $('//div[contains(@class,"loading")]')
@@ -776,7 +855,6 @@ class FormPage {
 
     async allocateFormToUserAndVerify() {
 
-       // open allocation tab
        await this.allocationTab.waitForDisplayed({ timeout: 60000 })
        await browser.execute(el => el.click(), await this.allocationTab)
 
@@ -796,8 +874,7 @@ class FormPage {
     // =========================================================
 
     async configureAllocationPermission() { 
-        
-        // select checkbox 
+    
         await this.allocationCheckbox.waitForClickable({ timeout: 60000 }) 
         await this.allocationCheckbox.click() 
        
@@ -810,7 +887,6 @@ class FormPage {
         await this.enumeratorOption.waitForDisplayed({ timeout: 60000 }) 
         await this.enumeratorOption.click() 
 
-        // enable toggles 
         await this.createPermissionsToggle.click() 
         await this.createAllocationsToggle.click() 
         await this.hideFormToggle.click() 
@@ -829,7 +905,6 @@ class FormPage {
 
     async configureViewPermissionScope() {
 
-       // select allocation checkbox
        await this.allocationCheckbox.waitForClickable({ timeout: 60000 })
        await this.allocationCheckbox.click()
 
@@ -913,12 +988,10 @@ class FormPage {
 
     async setFieldPropertyAutoDisplayEditableTrue() {
 
-       // remove hover / tooltip / overlay layers
        await browser.execute(() => document.body.click())
        await browser.keys(['Escape'])
        await browser.pause(500)
 
-       // ensure allocation checkbox selected
        const checkbox = await this.allocationCheckbox
        await checkbox.waitForDisplayed({ timeout: 20000 })
        await checkbox.scrollIntoView()
@@ -1050,7 +1123,6 @@ class FormPage {
 
         await this.tableWrapper.waitForDisplayed({ timeout: 30000 })
 
-        // FULL RESET SCROLL
         await browser.execute((el: HTMLElement) => {
             el.scrollTop = 0
             el.scrollLeft = 0}, 
@@ -1071,6 +1143,7 @@ class FormPage {
     // =========================================================
 
     async setInstanceName(value: string) {
+
         await this.instanceIcon.waitForClickable({ timeout: 60000 })
         await this.instanceIcon.click()
         await this.instanceModal.waitForDisplayed({ timeout: 60000 })
@@ -1105,7 +1178,6 @@ class FormPage {
         await this.defaultColumnDropdown.waitForClickable({ timeout: 60000 })
         await this.defaultColumnDropdown.click()
 
-        // select option dynamically
         const options = await this.dropdownOptions
         for (const opt of options) {
             const text = await opt.getText()
@@ -1125,11 +1197,9 @@ class FormPage {
 
     async downloadExcelAndJson() {
 
-        // ================= EXCEL =================
         await this.downloadIcon.waitForClickable({ timeout: 60000 })
         await this.downloadIcon.click()
 
-        // wait menu open
         await this.downloadMenu.waitForDisplayed({ timeout: 20000 })
 
         await this.excelOption.waitForClickable({ timeout: 20000 })
@@ -1137,7 +1207,6 @@ class FormPage {
 
         await browser.pause(2000)
 
-        // ================= JSON =================
         await this.downloadIcon.waitForClickable({ timeout: 60000 })
         await this.downloadIcon.click()
 
@@ -1151,28 +1220,31 @@ class FormPage {
 
     // =========================================================
 
-    async generateFormUsingAI(spec: string) {
+    async generateFieldUsingZenaAI(prompt: string) {
+        
+        await this.genAIIcon.waitForClickable({ timeout: 60000 })
+        await this.genAIIcon.click()
 
-       await this.genAIIcon.waitForClickable({ timeout: 60000 })
-       await this.genAIIcon.click()
+        await this.zenaPromptInput.waitForDisplayed({ timeout: 60000 })
+        await this.zenaPromptInput.click()
 
-       await this.genAIModal.waitForDisplayed({ timeout: 60000 })
+        await browser.keys(prompt)
 
-       await this.genAITextarea.waitForDisplayed({ timeout: 60000 })
-       await this.genAITextarea.setValue(spec)
+        await this.zenaSendBtn.waitForClickable({ timeout: 60000 })
+        await this.zenaSendBtn.click()
 
-       await this.generateBtn.waitForClickable({ timeout: 60000 })
-       await this.generateBtn.click()
+        await this.applyChangesBtn.waitForDisplayed({ timeout: 90000 })
+        await this.applyChangesBtn.click()
 
-       // extract field name dynamically
-       const fieldName = spec.split(':')[0].trim()
+        await browser.waitUntil(
+            async () => {
+                const applied = await $('//*[contains(text(),"Applied")]') 
+                   return await applied.isDisplayed().catch(() => false)},
+                   {timeout: 90000, timeoutMsg: 'Changes were not applied'})
 
-       const field = $(`//*[contains(text(),"${fieldName}")]`)
+        await this.clearChatHistory.waitForClickable({ timeout: 30000 })
+        await this.clearChatHistory.click()
 
-       // wait for field to appear (FIXED)
-       await browser.waitUntil(
-        async () => await field.isDisplayed().catch(() => false),
-        {timeout: 90000,timeoutMsg: "GenAI field not generated"} )
     }
 
     // =========================================================
@@ -1193,5 +1265,80 @@ class FormPage {
 
     }
 
+    // =========================================================
+
+    async deleteFormAndVerify() {
+        
+        const deleteIcon = $('//i[@ptooltip="Delete"]')
+
+        await deleteIcon.waitForClickable({ timeout: 10000 })
+        await deleteIcon.click()
+
+        const deletePopup = $('//div[@role="alertdialog"]')
+
+        await deletePopup.waitForDisplayed({ timeout: 10000 })
+        await expect(deletePopup).toBeDisplayed()
+
+        const yesRemoveBtn = $('//button[contains(@class,"p-confirm-dialog-accept")]')
+
+        await yesRemoveBtn.waitForDisplayed({ timeout: 10000 })
+
+        await browser.execute(
+            el => el.click(),
+            await yesRemoveBtn)
+
+        await browser.pause(2000)
+
+        await browser.waitUntil(
+            async () =>
+                !(await browser.getUrl()).includes('/form-builder'),
+            {
+                timeout: 30000,
+                timeoutMsg: 'Form was not deleted'
+            })
+    }
+
+    // =========================================================
+
+    async importFormFromXlsx(filePath: string) {
+        
+        await this.importIcon.waitForClickable({ timeout: 10000 })
+        await this.importIcon.click()
+     
+        const remoteFile = await browser.uploadFile(filePath)
+
+        await this.uploadInput.waitForExist({ timeout: 10000 })
+        await this.uploadInput.setValue(remoteFile)
+
+        await this.updateBtn.waitForClickable({ timeout: 10000 })
+        await this.updateBtn.click()
+
+        await browser.pause(4000)
+    }
+
+    // =========================================================
+
+    async undeployAndSaveAsDraft() {
+        
+        await this.splitArrowBtn.waitForClickable({ timeout: 30000 })
+        await this.splitArrowBtn.click()
+
+        await this.undeployOption.waitForClickable({ timeout: 10000 })
+        await this.undeployOption.click()
+
+        await this.inactiveStatus.waitForDisplayed({ timeout: 30000 })
+
+        await expect(this.inactiveStatus).toBeDisplayed()
+
+        await expect(this.inactiveStatus).toHaveText(
+            expect.stringContaining('Inactive'))
+
+        await this.saveAsDraftBtn.waitForClickable({ timeout: 30000 })
+        await this.saveAsDraftBtn.click()
+
+        await this.draftStatus.waitForDisplayed({ timeout: 30000 })
+    
+    }
 }
+
 export default new FormPage()

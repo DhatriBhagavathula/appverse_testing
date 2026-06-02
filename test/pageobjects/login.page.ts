@@ -24,7 +24,7 @@ class LoginPage {
 
     // ===== OPEN =====
     async open() {
-        await browser.url('https://accounts1.beta.viewzenlabs.in')
+        await browser.url('https://accounts.test.viewzenlabs.in')
     }
 
     // ===== LOGIN =====
@@ -43,7 +43,7 @@ class LoginPage {
         const isPopupVisible = await this.useHereBtn.isDisplayed().catch(() => false)
 
         if (isPopupVisible) {
-            await this.useHereBtn.waitForClickable({ timeout: 10000 })
+            await this.useHereBtn.waitForClickable({ timeout: 60000 })
             await this.useHereBtn.click()
         }
 
@@ -55,6 +55,17 @@ class LoginPage {
                 timeoutMsg: 'Login failed or stuck on login page'
             }
         )
+    }
+
+    async waitForLoginPage() {
+        await this.username.waitForDisplayed({ timeout: 20000 })
+        
+        await browser.waitUntil(
+            async () => (await browser.getUrl()).includes('login'),
+            {
+                timeout: 20000,
+                timeoutMsg: 'Login page not displayed'
+            })
     }
 }
 

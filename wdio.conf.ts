@@ -5,9 +5,6 @@ export const config: WebdriverIO.Config = {
     // ====================
     // WebdriverIO supports running e2e tests as well as unit and component tests.
     runner: 'local',
-    hostname: 'selenium',
-    port: 4444,
-    path: '/',
     tsConfigPath: './tsconfig.json',
     
     //
@@ -54,16 +51,16 @@ export const config: WebdriverIO.Config = {
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
-    capabilities: [{
+// services: ['chromedriver'],
+capabilities: [{
     browserName: 'chrome',
     'goog:chromeOptions': {
-    args: [
-        '--no-sandbox',
-        '--disable-dev-shm-usage',
-        '--disable-gpu',
-        '--window-size=1920,1080'
-    ]
-}
+        args: [
+            '--headless=new',
+            '--no-sandbox',
+            '--disable-dev-shm-usage'
+        ]
+    }
 }],
 
     //

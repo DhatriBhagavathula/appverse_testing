@@ -35,17 +35,17 @@ class FormPage {
 
     // ===== OPEN POPUP =====
     async openCreateFormPopup() {
-        await this.createFormBtn.waitForDisplayed({ timeout: 60000 })
+        await this.createFormBtn.waitForDisplayed({ timeout: 1000 })
         await this.createFormBtn.scrollIntoView()
         await browser.execute(el => el.click(), await this.createFormBtn)
-        await this.titleInput.waitForDisplayed({ timeout: 30000 })
+        await this.titleInput.waitForDisplayed({ timeout: 1000 })
     }
 
     // ===== BACK TO FORMS =====
     async goBackToFormsPage() {
-        await browser.pause(2000)
+        await browser.pause(1000)
         await browser.back()
-        await this.createFormBtn.waitForDisplayed({ timeout: 60000 })
+        await this.createFormBtn.waitForDisplayed({ timeout: 1000 })
     }
 
     // ===== CANCEL XLS =====
@@ -54,7 +54,7 @@ class FormPage {
         await this.titleInput.setValue(title)
         await browser.execute(el => el.click(), await this.xlsBtn)
         await browser.execute(el => el.click(), await this.cancelBtn)
-        await this.createFormBtn.waitForDisplayed({ timeout: 60000 })
+        await this.createFormBtn.waitForDisplayed({ timeout: 1000 })
     }
 
     // ===== BUILDER FORM =====
@@ -63,9 +63,9 @@ class FormPage {
         await this.titleInput.setValue(title)
         await browser.execute(el => el.click(), await this.formBuilderBtn)
         await browser.execute(el => el.click(), await this.createBtn)
-        await browser.pause(2000)
+        await browser.pause(1000)
         await this.goBackToFormsPage()
-        await this.formCard(title).waitForDisplayed({ timeout: 60000 })
+        await this.formCard(title).waitForDisplayed({ timeout: 1000 })
     }
 
     // ===== XLS FORM =====
@@ -74,17 +74,17 @@ class FormPage {
         await this.titleInput.setValue(title)
         await browser.execute(el => el.click(), await this.xlsBtn)
 
-        await this.xlsUploadInput.waitForExist({ timeout: 30000 })
+        await this.xlsUploadInput.waitForExist({ timeout: 1000 })
         const file = await browser.uploadFile(filePath)
         await this.xlsUploadInput.setValue(file)
 
-        await browser.pause(1500)
+        await browser.pause(1000)
         await browser.execute(el => el.click(), await this.createBtn)
 
-        await browser.pause(2000)
+        await browser.pause(1000)
         await this.goBackToFormsPage()
 
-        await this.formCard(title).waitForDisplayed({ timeout: 60000 })
+        await this.formCard(title).waitForDisplayed({ timeout: 1000 })
     }
 
     // ===== NAVIGATION TABS =====
@@ -97,12 +97,12 @@ class FormPage {
     }
 
     async goToUserAllocation() {
-        await this.userAllocationTab.waitForDisplayed({ timeout: 60000 })
+        await this.userAllocationTab.waitForDisplayed({ timeout: 1000 })
         await this.userAllocationTab.click()
     }
 
     async goToMySpace() {
-        await this.mySpaceTab.waitForDisplayed({ timeout: 60000 })
+        await this.mySpaceTab.waitForDisplayed({ timeout: 1000 })
         await this.mySpaceTab.click()
     }
 
@@ -130,14 +130,14 @@ class FormPage {
     // ===== ALLOCATION =====
     async openFormAllocation(title: string) {
         const icon = await this.formAllocationIcon(title)
-        await icon.waitForDisplayed({ timeout: 60000 })
+        await icon.waitForDisplayed({ timeout: 1000 })
         await icon.click()
-        await this.allocateBtn.waitForDisplayed({ timeout: 60000 })
+        await this.allocateBtn.waitForDisplayed({ timeout: 1000 })
     }
 
     async goBackFromAllocation() {
         await browser.back()
-        await this.createFormBtn.waitForDisplayed({ timeout: 60000 })
+        await this.createFormBtn.waitForDisplayed({ timeout: 1000 })
     }
 
 }

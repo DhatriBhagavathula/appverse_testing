@@ -30,6 +30,14 @@ class FolderPage {
         return $('//button[normalize-space()="Cancel"]')
     }
 
+    get deleteOption() {
+        return $("//span[text()='Delete']")
+    }
+
+    get confirmDeleteBtn() {
+        return $("//button[contains(@class,'p-confirm-dialog-accept')]")
+    }
+
     // ===== VERIFY =====
     folderTitle(name: string) {
         return $(`//div[contains(@class,"card")]//*[text()="${name}"]`)
@@ -42,12 +50,12 @@ class FolderPage {
         await browser.waitUntil(
             async () => await card.isDisplayed(),
             {
-                timeout: 60000,
+                timeout: 1000,
                 timeoutMsg: "Card not visible in Apps grid"
             }
         )
 
-        await browser.pause(1500)
+        await browser.pause(1000)
     }
 
     // ===== OPEN CARD =====
@@ -61,10 +69,10 @@ class FolderPage {
 
         await browser.waitUntil(
             async () => (await browser.getUrl()).includes('app-detail'),
-            { timeout: 60000 }
+            { timeout: 1000 }
         )
 
-        await browser.pause(2000)
+        await browser.pause(1000)
     }
 
     // ===== OPEN POPUP =====
@@ -72,13 +80,13 @@ class FolderPage {
 
         const btn = this.createFolderBtn
 
-        await btn.waitForDisplayed({ timeout: 60000 })
+        await btn.waitForDisplayed({ timeout: 1000 })
         await btn.scrollIntoView()
         await browser.pause(1000)
 
         await browser.execute(el => el.click(), await btn)
 
-        await this.folderNameInput.waitForDisplayed({ timeout: 30000 })
+        await this.folderNameInput.waitForDisplayed({ timeout: 1000 })
     }
 
     // ===== CREATE =====
@@ -89,10 +97,10 @@ class FolderPage {
         await this.folderNameInput.setValue(name)
         await this.folderDescInput.setValue(desc)
 
-        await this.createBtn.waitForClickable({ timeout: 30000 })
+        await this.createBtn.waitForClickable({ timeout: 1000 })
         await this.createBtn.click()
 
-        await browser.pause(3000)
+        await browser.pause(1000)
     }
 
 }

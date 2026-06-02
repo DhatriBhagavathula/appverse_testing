@@ -11,6 +11,9 @@ class DepartmentsPage {
         return $('button=Add Department')
     }
 
+    department(name: string) {
+        return $(`//div[text()='${name}']`)
+    }
 
     // ================= INPUTS =================
     get departmentName() {
@@ -25,6 +28,13 @@ class DepartmentsPage {
         return $('input[name="code"]')
     }
 
+    get searchInput() {
+        return $('input[placeholder="Search"]')
+    }
+
+    get membersEditBtn() {
+        return $('//div[contains(@class,"action-button")]')
+    }
 
     // ================= ACTION BUTTONS =================
     get saveBtn() {
@@ -80,7 +90,7 @@ class DepartmentsPage {
 
     // ================= NAVIGATION =================
     async openDepartmentsPage() {
-        await this.departmentsMenu.waitForDisplayed({ timeout: 10000 })
+        await this.departmentsMenu.waitForDisplayed({ timeout: 1000 })
         await this.departmentsMenu.click()
     }
 
@@ -89,31 +99,30 @@ class DepartmentsPage {
 
         if (!isVisible) {
             await this.departmentsMenu.click()
-            await this.addDepartmentBtn.waitForDisplayed({ timeout: 10000 })
+            await this.addDepartmentBtn.waitForDisplayed({ timeout: 1000 })
         }
     }
 
 
     // ================= BASIC ACTIONS =================
     async clickAddDepartment() {
-        await this.addDepartmentBtn.waitForDisplayed({ timeout: 10000 })
+        await this.addDepartmentBtn.waitForDisplayed({ timeout: 1000 })
         await this.addDepartmentBtn.click()
     }
 
     async saveDepartment() {
-        await this.saveBtn.waitForClickable({ timeout: 10000 })
+        await this.saveBtn.waitForClickable({ timeout: 1000 })
         await this.saveBtn.click()
     }
 
 
     async clickBack() {
 
-        await this.backBtn.waitForDisplayed({ timeout: 10000 })
+        await this.backBtn.waitForDisplayed({ timeout: 1000 })
         await this.backBtn.click()
 
-        // handle unsaved popup if appears
         try {
-            await this.confirmDeleteBtn.waitForDisplayed({ timeout: 3000 })
+            await this.confirmDeleteBtn.waitForDisplayed({ timeout: 1000 })
             await this.confirmDeleteBtn.click()
         } catch (e) {}
     }
@@ -123,7 +132,7 @@ class DepartmentsPage {
 
         const card = await this.departmentCard(name)
 
-        await card.waitForDisplayed({ timeout: 15000 })
+        await card.waitForDisplayed({ timeout: 1000 })
         await card.scrollIntoView()
 
         await browser.pause(500)
@@ -135,10 +144,10 @@ class DepartmentsPage {
     // ================= EDIT =================
     async editDepartment(newName: string) {
 
-        await this.editBtn.waitForClickable({ timeout: 10000 })
+        await this.editBtn.waitForClickable({ timeout: 1000 })
         await this.editBtn.click()
 
-        await this.departmentName.waitForDisplayed({ timeout: 10000 })
+        await this.departmentName.waitForDisplayed({ timeout: 1000 })
 
         await this.departmentName.clearValue()
         await this.departmentName.setValue(newName)
@@ -147,34 +156,32 @@ class DepartmentsPage {
     }
 
 
-    // ================= DELETE =================
-    async deleteDepartment() {
-
-        await this.deleteBtn.waitForClickable({ timeout: 10000 })
+    async deleteDepartment(name: string) {
+        await this.deleteBtn.waitForClickable({ timeout: 1000 })
         await this.deleteBtn.click()
 
-        // wait for popup 
-        await browser.waitUntil(async () => {
-            return await this.confirmDeleteBtn.isExisting()
-        }, {
-            timeout: 10000,
-            timeoutMsg: 'Delete popup not appeared'
-        })
-
+        await this.confirmDeleteBtn.waitForDisplayed({ timeout: 1000 })
         await this.confirmDeleteBtn.click()
 
-        if (await this.confirmDeleteBtn.isExisting()) {
-            await this.confirmDeleteBtn.click()
-        }
-    }
+        await this.confirmDeleteBtn.waitForDisplayed({
+            reverse: true,
+            timeout: 1000
+        })
 
+        const dept = await this.department(name)
+
+        await dept.waitForExist({
+            reverse: true,
+            timeout: 1000
+        })
+    }
 
     async cancelDelete() {
 
-        await this.deleteBtn.waitForClickable({ timeout: 10000 })
+        await this.deleteBtn.waitForClickable({ timeout: 1000 })
         await this.deleteBtn.click()
 
-        await this.cancelDeleteBtn.waitForDisplayed({ timeout: 10000 })
+        await this.cancelDeleteBtn.waitForDisplayed({ timeout: 1000 })
         await this.cancelDeleteBtn.click()
     }
 
@@ -182,9 +189,9 @@ class DepartmentsPage {
     // ================= FILE UPLOAD =================
     async uploadDepartmentLogo() {
 
-        const filePath = await browser.uploadFile('./test/data/app.png')
+        const filePath = await browser.uploadFile('./test/data/app.jpeg')
 
-        await this.logoUploadInput.waitForExist({ timeout: 15000 })
+        await this.logoUploadInput.waitForExist({ timeout: 1000 })
 
         await browser.execute(
             (el) => el.classList.remove('hidden'),
@@ -193,7 +200,7 @@ class DepartmentsPage {
 
         await this.logoUploadInput.setValue(filePath)
 
-        await browser.pause(2000)
+        await browser.pause(1000)
     }
 
 
@@ -201,7 +208,7 @@ class DepartmentsPage {
 
         const filePath = await browser.uploadFile('./test/data/bg.jpg')
 
-        await this.splashUploadInput.waitForExist({ timeout: 15000 })
+        await this.splashUploadInput.waitForExist({ timeout: 1000 })
 
         await browser.execute(
             (el) => el.classList.remove('hidden'),
@@ -210,8 +217,9 @@ class DepartmentsPage {
 
         await this.splashUploadInput.setValue(filePath)
 
-        await browser.pause(3000)
+        await browser.pause(1000)
     }
+
 
 }
 
